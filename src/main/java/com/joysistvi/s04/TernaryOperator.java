@@ -12,6 +12,6 @@ public class TernaryOperator {
 
         String result = (x > 0) ? "Positive" : "Negative";
 
-        System.out.println(result);
+        System.out.println(result + " Number");
     }
 }

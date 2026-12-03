@@ -13,6 +13,7 @@ public class ExpenseCalculator_Activity {
         double rentPercentage = (rent / income) * 100;
         double utilityBillPercentage = (utilityBill / income) * 100;
 
+        System.out.println("Monthly Expense Breakdown");
         System.out.printf("INCOME: %.2f%n", income);
         System.out.printf("Food Allowance expense: %.1f%%%n", foodAllowPercentage);
         System.out.printf("Transportation expense: %.1f%%%n", transportationPercentage);
