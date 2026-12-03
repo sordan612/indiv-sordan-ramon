@@ -1,4 +1,4 @@
-package com.joysistvi.s04.activity;
+package com.joysistvi.s03.activity;
 
 public class ExpenseCalculator_Activity {
     public static void main(String[] args) {
@@ -13,11 +13,11 @@ public class ExpenseCalculator_Activity {
         double rentPercentage = (rent / income) * 100;
         double utilityBillPercentage = (utilityBill / income) * 100;
 
-        System.out.printf("INCOME: %n", income);
+        System.out.printf("INCOME: %.2f%n", income);
         System.out.printf("Food Allowance expense: %.1f%%%n", foodAllowPercentage);
-        System.out.printf("transportationPercentage expense: %.1f%%%n", transportationPercentage);
-        System.out.printf("rentPercentage expense: %.1f%%%n", rentPercentage);
-        System.out.printf("utilityBillPercentage expense: %.1f%%%n", utilityBillPercentage);
+        System.out.printf("Transportation expense: %.1f%%%n", transportationPercentage);
+        System.out.printf("Rent expense: %.1f%%%n", rentPercentage);
+        System.out.printf("Utility Bill expense: %.1f%%%n", utilityBillPercentage);
 
         double totalExpenses = foodAllowance + transportation + rent + utilityBill;
         double remainingBalance = income - totalExpenses;
