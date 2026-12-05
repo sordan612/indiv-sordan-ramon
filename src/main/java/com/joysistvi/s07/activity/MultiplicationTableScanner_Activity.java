@@ -7,7 +7,7 @@ public class MultiplicationTableScanner_Activity {
 
         Scanner scanner = new Scanner(System.in);
         // TestScanner prompts (Initialize)
-        System.out.print("Please input a number: ");
+        System.out.print("Enter multiplication table: ");
         int userInput = scanner.nextInt();
 
         System.out.println("Multiplication Table of " + userInput);
