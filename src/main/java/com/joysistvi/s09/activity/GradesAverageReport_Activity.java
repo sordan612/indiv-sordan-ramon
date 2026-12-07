@@ -9,7 +9,6 @@ public class GradesAverageReport_Activity {
 
         Scanner scanner = new Scanner(System.in);
 
-
         System.out.print("Enter number of students: ");
         int totalSizeOfStudents = scanner.nextInt();
 
@@ -18,15 +17,9 @@ public class GradesAverageReport_Activity {
 
         scanner.nextLine();
 
-
-
         String[] nameOfSubjects = new String[totalSizeOfSubjects];
         String[] nameOfStudents = new String[totalSizeOfStudents];
         int[][] studentData = new int[totalSizeOfStudents][totalSizeOfSubjects];
-
-
-
-
 
         System.out.println("\nEnter subject names:");
 
@@ -35,8 +28,6 @@ public class GradesAverageReport_Activity {
             System.out.print("Subject " + (i + 1) + ": ");
             nameOfSubjects[i] = scanner.nextLine();
         }
-
-
 
         for (int rows = 0; rows < nameOfStudents.length; rows++) {
 
@@ -54,35 +45,37 @@ public class GradesAverageReport_Activity {
             scanner.nextLine();
         }
 
-        System.out.println("\n===================== Grades Report =====================");
+
+        System.out.println("\nGrades Report");
 
 
-        System.out.printf("%-11s", "Student");
+        System.out.printf("%-15s", "Student");
 
         for (int i = 0; i < nameOfSubjects.length; i++) {
-            System.out.printf("%-11s", nameOfSubjects[i]);
+            System.out.printf("%-15s", nameOfSubjects[i]);
         }
 
-        System.out.printf("%-10s%n", "Average");
+        System.out.printf("%-15s%n", "Average");
+
+
 
 
         for (int rows = 0; rows < nameOfStudents.length; rows++) {
 
-            System.out.printf("%-11s", nameOfStudents[rows]);
+            System.out.printf("%-15s", nameOfStudents[rows]);
 
             int totalGrade = 0;
 
             for (int column = 0; column < nameOfSubjects.length; column++) {
 
-                System.out.printf("%-11d", studentData[rows][column]);
+                System.out.printf("%-15d", studentData[rows][column]);
 
                 totalGrade += studentData[rows][column];
             }
 
-
             double average = totalGrade * 1.0 / studentData[rows].length;
 
-            System.out.printf("%-10.2f%n", average);
+            System.out.printf("%-15.2f%n", average);
         }
 
         scanner.close();
