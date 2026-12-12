@@ -1,0 +1,36 @@
+package com.joysistvi.s13.discussion;
+
+public class Ballpen {
+    private String brand;
+    private String color;
+    private double pointSize;
+    private double weightInGrams;
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+    public void setColor(String color) {
+        this.color = color;
+    }
+    public void setPointSize(double pointSize) {
+        this.pointSize = pointSize;
+    }
+    public void setWeightInGrams(double weightInGrams) {
+        this.weightInGrams = weightInGrams;
+    }
+
+    public String getBrand() {
+        return brand;
+    };
+
+    public String getColor() {
+        return color;
+    };
+
+    public double getPointSize() {
+        return pointSize;
+    };
+
+    public double getWeightInGrams() {
+        return weightInGrams;
+    };}
