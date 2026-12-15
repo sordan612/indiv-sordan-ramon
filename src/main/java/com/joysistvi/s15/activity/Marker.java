@@ -15,12 +15,12 @@ public class Marker extends Pen {
 
     @Override
     public void refill() {
-        System.out.println("Marker: Refilling the marker ink.");
+        System.out.println("Refilling the marker ink.");
     }
 
     @Override
     public void prepareToWrite() {
-        System.out.println("Marker: Removing the marker cap.");
+        System.out.println("Removing the marker cap.");
     }
 
     @Override

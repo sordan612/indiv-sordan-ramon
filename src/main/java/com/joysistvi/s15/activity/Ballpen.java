@@ -15,12 +15,12 @@ public class Ballpen extends Pen {
 
     @Override
     public void refill() {
-        System.out.println("Ballpen: Replacing the ballpen ink refill");
+        System.out.println("Replacing the ballpen ink refill.");
     }
 
     @Override
     public void prepareToWrite() {
-        System.out.println("Ballpen: Clicking the ballpen to extend the tip.");
+        System.out.println("Clicking the ballpen to extend the tip.");
     }
 
     @Override
