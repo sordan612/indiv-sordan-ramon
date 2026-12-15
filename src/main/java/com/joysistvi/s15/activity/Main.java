@@ -15,7 +15,7 @@ public class Main {
         testPen(ballpen);
         System.out.println("\n=== Marker ===");
         testPen(marker);
-        System.out.println("\n=== Penicl ===");
+        System.out.println("\n=== Pencil ===");
         testPen(pencil);
 
 
