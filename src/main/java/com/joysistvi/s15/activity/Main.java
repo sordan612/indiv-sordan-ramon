@@ -19,7 +19,6 @@ public class Main {
         testPen(pencil);
 
 
-        pencil.write();
         Pen writingDemo = new Ballpen("Pilot", "Black", 20.0, 1.0);
         System.out.println("\n=== Overloading ===");
         writingDemo.write("Hello");
