@@ -9,7 +9,38 @@ public class TodoManager {
     static boolean running = true;
 
     public static void main(String[] args) {
-        showMenu();
+        boolean running = true;
+
+        while (running) {
+            showMenu();
+
+            int userInput = getInput("Enter your choice: ");
+
+            switch (userInput) {
+                case 1:
+                    addTask();
+                    break;
+                case 2:
+                    viewTasks();
+                    break;
+                case 3:
+                    updateTask();
+                    break;
+                case 4:
+                    removeTask();
+                    break;
+                case 5:
+                    clearTasks();
+                    break;
+                case 0:
+                    System.out.println("Exiting TodoManager. Goodbye!");
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+            System.out.println();
+        }
     }
 
 
@@ -21,106 +52,84 @@ public class TodoManager {
         System.out.println("4. Remove a task");
         System.out.println("5. Clear all tasks");
         System.out.println("0. Exit");
-
-        int userInput = getInput("Enter a choice: ");
-
-        switch (userInput) {
-            case 1 -> addTask();
-            case 2 -> viewTasks();
-            case 3 -> updateTask();
-            case 4 -> removeTask();
-            case 5 -> clearTasks();
-            case 0 -> {
-                System.out.println("Exiting TodoManager. Goodbye!");
-                running = false;
-            }
-            default -> {
-                System.out.println("Invalid choice. Please try again.");
-                showMenu();
-                return;}
-
-        }
     }
 
 
     static void addTask() {
         System.out.print("Enter task: ");
         String newlyAddedTask = scanner.nextLine();
-        tasks.add(newlyAddedTask);
-        System.out.println("Task added.");
-        System.out.println();
-        showMenu();
 
+        tasks.add(newlyAddedTask);
+
+        System.out.println("Task added.");
     }
 
     static void viewTasks() {
         int numbering = 0;
+
         if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
         } else {
-            for (String task: tasks) {
+            for (String task : tasks) {
                 numbering++;
                 System.out.println(numbering + ". " + task);
             }
         }
-        System.out.println();
-        showMenu();
     }
 
     static void updateTask() {
-        if (tasks.size() == 0) {
+        if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
-            showMenu();
-        } else {
-            int userInputInUpdate = getInput("Enter a task number: ");
-            userInputInUpdate--;
-
-
-            System.out.println("Enter new task: ");
-            String userNewUpdate = scanner.nextLine();
-            tasks.set(userInputInUpdate, userNewUpdate);
-            System.out.println( "Task #" + (userInputInUpdate + 1) + " successfully updated.\n");
-            showMenu();
+            return;
         }
 
+        int userInputInUpdate = getInput("Enter a task number: ");
 
+        if (userInputInUpdate >= 1 && userInputInUpdate <= tasks.size()) {
+            System.out.print("Enter new task: ");
+            String userNewUpdate = scanner.nextLine();
+            tasks.set(userInputInUpdate - 1, userNewUpdate);
+            System.out.println("Task #" + userInputInUpdate + " successfully updated.");
+
+        } else {
+            System.out.println("Invalid task number.");
+        }
     }
 
     static void removeTask() {
-        if (tasks.size() == 0) {
+        if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
-            showMenu();
+            return;
+        }
+
+        int userInputInRemove = getInput("Enter a task number: ");
+
+        if (userInputInRemove >= 1 && userInputInRemove <= tasks.size()) {
+            tasks.remove(userInputInRemove - 1);
+            System.out.println("Task #" + userInputInRemove + " has been removed from the list.");
         } else {
-            int userInputInUpdate = getInput("Enter a task number: ");
-            userInputInUpdate--;
-            tasks.remove(userInputInUpdate);
-            System.out.println("Task #" + userInputInUpdate + " has been removed from the list.\n");
-            showMenu();
+            System.out.println("Invalid task number.");
         }
 
     }
 
     static void clearTasks() {
         tasks.clear();
-        System.out.println("Successfully remove all tasks from the list.\n");
-        showMenu();
+        System.out.println("Successfully removed all tasks from the list.");
     }
 
 
     public static int getInput(String prompt) {
-        while (running) {
+        while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
 
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid choice. Please try again.");
-            } catch (IndexOutOfBoundsException d) {
-                System.out.println("Invalid task number.");
+                System.out.println("Invalid Input. Please enter a number.");
             }
         }
-        return 100;
     }
 }
 
