@@ -44,7 +44,7 @@ public class TodoManager {
     }
 
 
-    static void showMenu() {
+    public static void showMenu() {
         System.out.println("--- Todo Manager Menu ---");
         System.out.println("1. Add a task");
         System.out.println("2. View all tasks");
@@ -89,7 +89,7 @@ public class TodoManager {
             System.out.print("Enter new task: ");
             String userNewUpdate = scanner.nextLine();
             tasks.set(userInputInUpdate - 1, userNewUpdate);
-            System.out.println("Task #" + userInputInUpdate + " successfully updated.");
+            System.out.println("Task updated.");
 
         } else {
             System.out.println("Invalid task number.");
@@ -106,7 +106,7 @@ public class TodoManager {
 
         if (userInputInRemove >= 1 && userInputInRemove <= tasks.size()) {
             tasks.remove(userInputInRemove - 1);
-            System.out.println("Task #" + userInputInRemove + " has been removed from the list.");
+            System.out.println("Task removed.");
         } else {
             System.out.println("Invalid task number.");
         }
