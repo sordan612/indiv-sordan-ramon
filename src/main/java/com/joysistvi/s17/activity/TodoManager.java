@@ -26,15 +26,18 @@ public class TodoManager {
 
         switch (userInput) {
             case 1 -> addTask();
-            case 2 -> viewAllTasks();
-            case 3 -> updateTasks();
-            case 4 -> removeTasks();
-            case 5 -> clearAllTasks();
+            case 2 -> viewTasks();
+            case 3 -> updateTask();
+            case 4 -> removeTask();
+            case 5 -> clearTasks();
             case 0 -> {
                 System.out.println("Exiting TodoManager. Goodbye!");
                 running = false;
-
             }
+            default -> {
+                System.out.println("Invalid choice. Please try again.");
+                showMenu();
+                return;}
 
         }
     }
@@ -50,7 +53,7 @@ public class TodoManager {
 
     }
 
-    static void viewAllTasks() {
+    static void viewTasks() {
         int numbering = 0;
         if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
@@ -64,27 +67,40 @@ public class TodoManager {
         showMenu();
     }
 
-    static void updateTasks() {
-        int userInputInUpdate = getInput("Enter a task number: ");
-        userInputInUpdate--;
+    static void updateTask() {
+        if (tasks.size() == 0) {
+            System.out.println("No tasks yet.");
+            showMenu();
+        } else {
+            int userInputInUpdate = getInput("Enter a task number: ");
+            userInputInUpdate--;
 
-        System.out.println("Enter new task: ");
-        String userNewUpdate = scanner.nextLine();
-        tasks.set(userInputInUpdate, userNewUpdate);
-        System.out.println( "Task #" + (userInputInUpdate + 1) + " successfully updated.\n");
-        showMenu();
+
+            System.out.println("Enter new task: ");
+            String userNewUpdate = scanner.nextLine();
+            tasks.set(userInputInUpdate, userNewUpdate);
+            System.out.println( "Task #" + (userInputInUpdate + 1) + " successfully updated.\n");
+            showMenu();
+        }
+
 
     }
 
-    static void removeTasks() {
-        int userInputInUpdate = getInput("Enter a task number: ");
-        userInputInUpdate--;
-        tasks.remove(userInputInUpdate);
-        System.out.println("Task #" + userInputInUpdate + " has been removed from the list.\n");
-        showMenu();
+    static void removeTask() {
+        if (tasks.size() == 0) {
+            System.out.println("No tasks yet.");
+            showMenu();
+        } else {
+            int userInputInUpdate = getInput("Enter a task number: ");
+            userInputInUpdate--;
+            tasks.remove(userInputInUpdate);
+            System.out.println("Task #" + userInputInUpdate + " has been removed from the list.\n");
+            showMenu();
+        }
+
     }
 
-    static void clearAllTasks() {
+    static void clearTasks() {
         tasks.clear();
         System.out.println("Successfully remove all tasks from the list.\n");
         showMenu();
@@ -99,12 +115,12 @@ public class TodoManager {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid Input. Please enter a number.");
+                System.out.println("Invalid choice. Please try again.");
             } catch (IndexOutOfBoundsException d) {
                 System.out.println("Invalid task number.");
             }
         }
-        return 0;
+        return 100;
     }
 }
 
