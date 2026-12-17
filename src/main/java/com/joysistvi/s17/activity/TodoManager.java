@@ -55,7 +55,7 @@ public class TodoManager {
     }
 
 
-    static void addTask() {
+    public static void addTask() {
         System.out.print("Enter task: ");
         String newlyAddedTask = scanner.nextLine();
 
@@ -64,7 +64,7 @@ public class TodoManager {
         System.out.println("Task added.");
     }
 
-    static void viewTasks() {
+    public static void viewTasks() {
         int numbering = 0;
 
         if (tasks.isEmpty()) {
@@ -77,7 +77,7 @@ public class TodoManager {
         }
     }
 
-    static void updateTask() {
+    public static void updateTask() {
         if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
             return;
@@ -96,7 +96,7 @@ public class TodoManager {
         }
     }
 
-    static void removeTask() {
+    public static void removeTask() {
         if (tasks.isEmpty()) {
             System.out.println("No tasks yet.");
             return;
@@ -113,7 +113,7 @@ public class TodoManager {
 
     }
 
-    static void clearTasks() {
+    public static void clearTasks() {
         tasks.clear();
         System.out.println("Successfully removed all tasks from the list.");
     }
