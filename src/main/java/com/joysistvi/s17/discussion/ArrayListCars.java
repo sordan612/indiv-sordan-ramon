@@ -1,6 +1,8 @@
 package com.joysistvi.s17.discussion;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 public class ArrayListCars {
@@ -17,7 +19,9 @@ public class ArrayListCars {
         cars.set(4, "HONDA");
 
 
-        System.out.println(cars);
+//        System.out.println(cars);
+        Collections.sort(cars);
+        cars.forEach(System.out::println);
     }
 }
 
